@@ -1,1 +1,816 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מאשי חוגגת 90 🎉</title>
+  <style>
+    /* ===== FONTS ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;600&display=swap');
 
+    /* ===== VARIABLES ===== */
+    :root {
+      --cream: #fef6f9;
+      --warm-gold: #e8a4b8;
+      --deep-rose: #c4607a;
+      --sage: #7bbccf;
+      --text-dark: #3d2a35;
+      --text-light: #7a5a68;
+      --card-bg: #ffffff;
+      --sand: #f5e6c8;
+      --teal: #7bbccf;
+      --pink-light: #f9d0dc;
+      --shadow: 0 4px 20px rgba(196,96,122,0.08);
+      --shadow-hover: 0 8px 32px rgba(196,96,122,0.16);
+    }
+
+    /* ===== RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      padding-bottom: 64px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #f9c5d1 0%, #d4a8c7 30%, #a8c8e8 65%, #f5e6c8 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '🌸 🌷 🌼 🌸 🌷 🌼 🌸 🌷 🌼 🌸 🌷 🌼 🌸 🌷 🌼 🌸 🌷 🌼';
+      position: absolute;
+      inset: 0;
+      font-size: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 32px;
+      padding: 24px;
+      opacity: 0.18;
+      pointer-events: none;
+      word-break: break-all;
+      overflow: hidden;
+      line-height: 2;
+    }
+
+    .hero-year {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(80px, 15vw, 180px);
+      font-weight: 900;
+      color: #c4607a;
+      line-height: 1;
+      opacity: 0.15;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-emoji {
+      font-size: 60px;
+      margin-bottom: 20px;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      color: #5a2040;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.6);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: #5a3a50;
+      font-weight: 400;
+      margin-bottom: 30px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-date {
+      font-size: 14px;
+      color: #7a3055;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(196,96,122,0.4);
+      padding: 8px 24px;
+      border-radius: 50px;
+      display: inline-block;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* ===== LANG TOGGLE ===== */
+    .lang-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+      display: flex;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .lang-btn.active {
+      background: var(--deep-rose);
+      color: white;
+    }
+
+    /* ===== SCROLL DOWN ===== */
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      text-align: center;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .scroll-down::after {
+      content: '↓';
+      display: block;
+      font-size: 20px;
+      margin-top: 4px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--deep-rose);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #f9c5d1, #7bbccf);
+      margin: 0 auto 40px;
+      border-radius: 3px;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-section {
+      background: linear-gradient(180deg, #fef6f9 0%, #f0f8fd 100%);
+      padding: 60px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ===== VIDEO CLIPS SECTION ===== */
+    .clips-section {
+      background: linear-gradient(135deg, #fef0f4, #e8f4fb, #fef6e4);
+      padding: 60px 0;
+    }
+
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .clip-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .clip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .clip-thumb {
+      background: linear-gradient(135deg, var(--deep-rose), var(--warm-gold));
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .clip-play {
+      width: 60px;
+      height: 60px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: transform 0.2s ease;
+    }
+
+    .clip-card:hover .clip-play {
+      transform: scale(1.1);
+    }
+
+    .clip-info {
+      padding: 20px;
+    }
+
+    .clip-title {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .clip-desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .clip-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--deep-rose);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .clip-link:hover {
+      border-color: var(--deep-rose);
+    }
+
+    /* ===== QA SECTION ===== */
+    .qa-section {
+      background: linear-gradient(180deg, #f0f8fd 0%, #fef6f9 100%);
+      padding: 60px 0;
+    }
+
+    .qa-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      font-size: 16px;
+      color: var(--text-light);
+    }
+
+    .qa-list {
+      max-width: 750px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .qa-item {
+      margin-bottom: 24px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      border-right: 4px solid var(--deep-rose);
+      transition: box-shadow 0.3s ease;
+      border-top: 1px solid #f9d0dc;
+    }
+
+    .qa-item:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .qa-question {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--deep-rose);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .qa-q-icon {
+      background: var(--warm-gold);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .qa-answer {
+      font-size: 16px;
+      color: var(--text-dark);
+      line-height: 1.8;
+      padding-right: 40px;
+    }
+
+    .qa-answer.lang-es {
+      display: none;
+      font-style: italic;
+      color: var(--text-light);
+    }
+
+    /* When Spanish mode is active */
+    body.lang-es .qa-answer.lang-he { display: none; }
+    body.lang-es .qa-answer.lang-es { display: block; }
+
+    /* ===== PHOTO LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 36px;
+      cursor: pointer;
+      line-height: 1;
+      background: none;
+      border: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: linear-gradient(135deg, #5a2040, #3a4a70);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: #f9c5d1;
+    }
+
+    /* ===== TOP NAV TABS ===== */
+    #top-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1600;
+      display: flex;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 -2px 16px rgba(196,96,122,0.12);
+      border-top: 1px solid #f9d0dc;
+    }
+
+    .nav-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px 12px;
+      gap: 4px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: 'Heebo', sans-serif;
+      color: var(--text-light);
+      font-size: 12px;
+      font-weight: 600;
+      transition: color 0.2s;
+      text-decoration: none;
+      border-top: 3px solid transparent;
+    }
+
+    .nav-tab:hover, .nav-tab.active {
+      color: var(--deep-rose);
+      border-top-color: var(--deep-rose);
+    }
+
+    .nav-tab .tab-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-year { font-size: 8rem; }
+      .section { padding: 60px 16px; }
+    }
+
+    @media (max-width: 600px) {
+      .qa-item { padding: 20px; }
+      .qa-answer { padding-right: 0; }
+      .clips-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero-year { font-size: 6rem; }
+      .section-title { font-size: 1.6rem; }
+      .lang-toggle { top: 16px; right: 16px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Language Toggle -->
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('he')" id="btn-he">עברית</button>
+    <button class="lang-btn" onclick="setLang('es')" id="btn-es">Español</button>
+  </div>
+
+  <!-- Bottom Nav Tabs -->
+  <nav id="top-nav">
+    <a class="nav-tab active" href="#gallery" onclick="setActiveTab(this)">
+      <span class="tab-icon">📷</span>
+      <span class="lang-he">תמונות</span>
+      <span class="lang-es" style="display:none">Fotos</span>
+    </a>
+<a class="nav-tab" href="#qa" onclick="setActiveTab(this)">
+      <span class="tab-icon">💬</span>
+      <span class="lang-he">שאלות</span>
+      <span class="lang-es" style="display:none">Preguntas</span>
+    </a>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-year">90</div>
+    <div class="hero-content">
+      <span class="hero-emoji">🌹</span>
+      <h1 class="lang-he">מאשי חוגגת 90</h1>
+      <h1 class="lang-es" style="display:none">Mashi cumple 90 años</h1>
+      <p class="hero-subtitle lang-he">מסיבת יומולדת מיוחדת עם המשפחה</p>
+      <p class="hero-subtitle lang-es" style="display:none">Una celebración especial con la familia</p>
+      <span class="hero-date">March 2026 · ❤️</span>
+    </div>
+    <div class="scroll-down lang-he">גלגלי למטה</div>
+    <div class="scroll-down lang-es" style="display:none">Deslizá hacia abajo</div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="gallery-section" id="gallery">
+    <div class="section">
+      <h2 class="section-title lang-he">תמונות מהאירוע</h2>
+      <h2 class="section-title lang-es" style="display:none">Fotos de la celebración</h2>
+      <div class="section-divider"></div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- תמונות יוכנסו דינמית -->
+        <div class="gallery-item" onclick="openLightbox('photo 90 party.jpeg')">
+          <img src="photo 90 party.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party1.jpeg')">
+          <img src="photo 90 party1.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party2.jpeg')">
+          <img src="photo 90 party2.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party3.jpeg')">
+          <img src="photo 90 party3.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party4.jpeg')">
+          <img src="photo 90 party4.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party5.jpeg')">
+          <img src="photo 90 party5.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party6.jpeg')">
+          <img src="photo 90 party6.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party7.jpeg')">
+          <img src="photo 90 party7.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party8.jpeg')">
+          <img src="photo 90 party8.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party9.jpeg')">
+          <img src="photo 90 party9.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party10.jpeg')">
+          <img src="photo 90 party10.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party11.jpeg')">
+          <img src="photo 90 party11.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party12.jpeg')">
+          <img src="photo 90 party12.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+        <div class="gallery-item" onclick="openLightbox('photo 90 party13.jpeg')">
+          <img src="photo 90 party13.jpeg" alt="מסיבת 90" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q&A SECTION -->
+  <section class="qa-section" id="qa">
+    <div class="section">
+      <h2 class="section-title lang-he">מאשי מספרת — שאלות ותשובות</h2>
+      <h2 class="section-title lang-es" style="display:none">Mashi cuenta — Preguntas y respuestas</h2>
+      <div class="section-divider"></div>
+
+      <p class="qa-intro lang-he">
+        במסיבה ישבנו סביב מאשי ושאלנו אותה על חייה — זכרונות, רגעים, אנשים שעיצבו אותה.
+        הנה הדברים שאמרה.
+      </p>
+      <p class="qa-intro lang-es" style="display:none">
+        En la fiesta nos sentamos alrededor de Mashi y le preguntamos sobre su vida — recuerdos, momentos y personas que la marcaron.
+        Esto es lo que dijo.
+      </p>
+
+      <div class="qa-list" id="qa-list">
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">1</span>
+            <span class="lang-he">מהו הרגע הכי חשוב בחייך?</span>
+            <span class="lang-es" style="display:none">¿Cuál fue el momento más importante de tu vida?</span>
+          </div>
+          <div class="qa-answer lang-he">הכי חשוב שלי כשילדתי ילד, זה היה הרגע הכי חשוב של החיים. לא רפואה, לא שום דבר. זה שהיה לי ילד. כן, שמעת? אז הרגע הכי חשוב מהחיים שלי, אחרי שעשיתי כל כך הרבה דברים, זה שילדתי את הילד הראשון.</div>
+          <div class="qa-answer lang-es">Lo más importante para mí fue cuando di a luz a un hijo, ese fue el momento más importante de mi vida. Ni la medicina, ni nada. Fue tener un hijo. ¿Sí, escuchaste? Entonces, el momento más importante de mi vida, después de haber hecho tantas cosas, fue cuando di a luz a mi primer hijo.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">2</span>
+            <span class="lang-he">מהי החוויה הכי זכורה לך מהשנים הראשונות בארץ?</span>
+            <span class="lang-es" style="display:none">¿Cuál es la experiencia más memorable de tus primeros años en Israel?</span>
+          </div>
+          <div class="qa-answer lang-he">אחד מהרגעים הכי קשים שהיה לי בחיים, זה שיובל נעלם. הוא היה בן ארבע, יצאנו לחופש. יום אחד, נכנסתי להכין את השולחן, וכשבאתי לקרוא לו לאכול, הוא לא היה. התחלנו לחפש אותו, קראנו למשטרה. בסוף, הוא עלה לאוטובוס לבד מבאר שבע והגיע לתל אביב. שאלו אותו, "איפה אתה? איך קוראים לך?" הוא אמר: "יעקב. בן ארבע. מבאר שבע." — הוא אהב להיקרא יעקב, השם האחר שלו. הוא אפילו ידע את הטלפון שלנו. צלצלו הביתה ואמרו: "יש לך ילד שקוראים לו יעקב?" נדלק לי האור — כן, יובל יעקב. כל המשפחה נסעה לתחנה המרכזית. לא הרגשתי כזה שקט נפשי מעולם. וכשהוא הגיע, חיבקנו אותו.</div>
+          <div class="qa-answer lang-es">Uno de los momentos más difíciles de mi vida fue cuando Yuval desapareció. Tenía cuatro años, salimos de vacaciones. Un día, entré a preparar la mesa, y cuando fui a llamarlo para comer, no estaba. Empezamos a buscarlo, llamamos a la policía. Al final, él solo subió al colectivo desde Beer Sheva y llegó a Tel Aviv. Le preguntaron: "¿Dónde estás? ¿Cómo te llamás?" Él dijo: "Yaakov. Cuatro años. De Beer Sheva." — él prefería llamarse Yaakov, su otro nombre. Hasta sabía nuestro teléfono. Llamaron a casa y dijeron: "¿Tenés un hijo que se llama Yaakov?" Se me encendió la luz — sí, Yuval Yaakov. Toda la familia fue a la estación central. Nunca en mi vida sentí tanta falta de paz. Y cuando llegó, lo abrazamos.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">3</span>
+            <span class="lang-he">למה החלטת ללמוד רפואה?</span>
+            <span class="lang-es" style="display:none">¿Por qué decidiste estudiar medicina?</span>
+          </div>
+          <div class="qa-answer lang-he">הייתה לי חברה שהלכתי איתה, ותמיד היינו תלמידות טובות. ושתינו חשבנו מה נעשה כשנהיה גדולות. אז אנחנו שתינו אמרנו שנלמד רפואה. ואני אמרתי: נהיה רופאות, ואני אעלה לארץ, ואני אעזור לאנשים. גם היא לא הייתה יהודייה, אז לא הבינה את המצב טוב — אבל שתינו התחלנו ללמוד רפואה.</div>
+          <div class="qa-answer lang-es">Tenía una amiga con la que iba, y siempre fuimos buenas estudiantes. Y las dos pensamos qué haríamos cuando fuéramos grandes. Entonces las dos dijimos que estudiaríamos medicina. Y yo dije: seremos médicas, y yo haré aliá a Israel, y ayudaré a la gente. Ella tampoco era judía, entonces no entendía bien la situación — pero las dos empezamos a estudiar medicina.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">4</span>
+            <span class="lang-he">איך נפגשת עם בוצ'י?</span>
+            <span class="lang-es" style="display:none">¿Cómo conociste a Buchi?</span>
+          </div>
+          <div class="qa-answer lang-he">התחלתי ללמוד רפואה בקורדובה. ועדיין יש לי איזו תמונה שהייתי שם. הייתה איזו תנועה שנטליו היה שם, והוא לקח אותי, והוא הסתכל עליי, והוא חשב שאולי זו חברה של אבי. וככה הסתכלנו אחד על השני.</div>
+          <div class="qa-answer lang-es">Empecé a estudiar medicina en Córdoba. Y todavía tengo una foto de cuando estaba allí. Había un movimiento donde Natalio estaba, y él me llevó, y él me miró, y pensó que quizás era amiga de su padre. Y así nos miramos el uno al otro.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">5</span>
+            <span class="lang-he">איך הרגשת לעלות לארץ מארגנטינה?</span>
+            <span class="lang-es" style="display:none">¿Cómo te sentiste al hacer aliá a Israel desde Argentina?</span>
+          </div>
+          <div class="qa-answer lang-he">אני ובוצ'י הרבה דיברנו על זה שנגמור ללמוד — הוא מהנדסות ואני רפואה — ונעלה. כבר הרבה חברים של בוצ'י עלו לארץ ישראל, אז חשבנו על זה. אבל זה היה קשה. כשאמרתי לאמא שאני עולה לישראל, היא אמרה: "ואיזה קול, למה את צריכה לנסוע?" בסוף שכנענו את המשפחה. האמת ששנינו רצינו להיות עצמאיים.</div>
+          <div class="qa-answer lang-es">Buchi y yo hablamos mucho sobre terminar de estudiar — él ingeniería y yo medicina — y subir a Israel. Ya muchos amigos de Buchi habían subido, entonces pensamos en eso. Pero fue difícil. Cuando le dije a mamá que iba a Israel, ella dijo: "¿Y qué voz, por qué tenés que irte?" Al final convencimos a la familia. La verdad es que los dos queríamos ser independientes.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">6</span>
+            <span class="lang-he">מה המקום שאת הכי אוהבת בבאר שבע?</span>
+            <span class="lang-es" style="display:none">¿Cuál es el lugar que más te gusta de Beer Sheva?</span>
+          </div>
+          <div class="qa-answer lang-he">כשאמא שלי הייתה עוברת תקופות קשות בחיים, תמיד הלכנו ביחד לנחל — היא הביאה ירק, ואנחנו הלכנו שם ביחד. זה המקום הכי יפה שלי. וחוץ מזה — כשהגעתי לבאר שבע לא היה כלום, ואנחנו גדלנו יחד עם העיר. תמיד למדתי פה ושם, היה תיאטרון, קונסרבטוריון, כל הדברים האלה — השתתפנו בזה. והייתי חלק מבאר שבע, ובאר שבע גדלה, והיינו כאילו חלק ממנה.</div>
+          <div class="qa-answer lang-es">Cuando mi mamá tenía momentos difíciles en la vida, siempre íbamos juntas al arroyo — ella traía cosas verdes, y caminábamos juntas por ahí. Ese es mi lugar más lindo. Y aparte de eso — cuando llegué a Beer Sheva no había nada, y crecimos junto con la ciudad. Siempre estudié acá y allá, había teatro, conservatorio, en todas esas cosas participábamos. Y yo era parte de Beer Sheva, Beer Sheva creció, y nosotros éramos como parte de ella.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">7</span>
+            <span class="lang-he">אליסיה שאלה: איזה זיכרון יש לך מאמא שלי, שבאה מפולין אחרי המלחמה?</span>
+            <span class="lang-es" style="display:none">Alicia preguntó: ¿Qué recuerdo tenés de mi mamá, que vino de Polonia después de la guerra?</span>
+          </div>
+          <div class="qa-answer lang-he">אני חושבת שהייתי בת 9. ראיתי אותה תמיד עם מטפחת, שהייתה המון מתפללת כל התקופה. אני הייתי מאוד קרובה להורים שלי והכל הרגשתי. ופתאום היא באה הנה, והיה לה מספר פה — וכולנו הסתכלנו על המספר הזה. היא הסתכלה על הבגדים של סוניה — סוניה הייתה בת 15 — ורצתה שמלות כמו שלה. ואמרה לי שאני נראית כמו גרמניה בלונדינית. אחר כך החליטו שעדיף שתגור בבית המלון של הדוד קדיש, ושם הייתי מבקרת אותה. מאוד התקרבה אליי ורצתה לספר לי על מה שעבר לה. והכל הקשבתי, הקשבתי, הקשבתי.</div>
+          <div class="qa-answer lang-es">Creo que yo tenía 9 años. La veía siempre con un pañuelo, rezaba mucho todo el tiempo. Yo era muy cercana a mis padres y todo lo sentía. Y de repente ella vino acá, y tenía un número acá — y todos miramos ese número. Ella miraba la ropa de Sonia — Sonia tenía 15 años — y quería vestidos como los de ella. Y me dijo que yo parecía una alemana rubia. Después decidieron que era mejor que viviera en el hotel del tío Kadish, y allí yo la visitaba. Se acercó mucho a mí y quiso contarme lo que le había pasado. Y yo escuché todo, escuché, escuché.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">8</span>
+            <span class="lang-he">איזה זיכרונות יש לך מראול?</span>
+            <span class="lang-es" style="display:none">¿Qué recuerdos tenés de Raúl?</span>
+          </div>
+          <div class="qa-answer lang-he">ראול היה בן אדם מיוחד — קודם כל, יפה, עדין. מה אני אגיד? יש רק דברים טובים שאני יכולה לספר עליו. אי אפשר לשכוח את זה. בשבילי זה היה הכל. הוא וסוניה — כל כך היה יפה לראות אותם ביחד. זוגיות יפה כל כך, וצחקו. אלה זיכרונות מאוד יפים. זה כאילו חיוך לחיים.</div>
+          <div class="qa-answer lang-es">Raúl era una persona especial — antes que nada, hermoso, delicado. ¿Qué voy a decir? Solo tengo cosas buenas para contar de él. Es imposible olvidarlo. Para mí era todo. Él y Sonia — era tan lindo verlos juntos. Una pareja tan hermosa, y reían. Esos son recuerdos muy lindos. Es como una sonrisa para la vida.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">9</span>
+            <span class="lang-he">ספרי לנו על האחים שלך</span>
+            <span class="lang-es" style="display:none">Contanos sobre tus hermanos</span>
+          </div>
+          <div class="qa-answer lang-he">אני הייתי הכי קטנה במשפחה — כולם נולדו בפולין, ואני נולדתי בארגנטינה. לפעמים הרגשתי אחרת. היה סלומון — מבריק, עם זיכרון יוצא מן הכלל. היה ליאון — שקט, ידע הכל, ומסביר לי הכל כשהייתי קטנה. אחר כך היה אלדר — הצבני של הבית. ואחותי סוניה — הייתי דבוקה עליה כל החיים. לא היו לי חיים בלי סוניה. אין יום שאני לא זוכרת אותה.</div>
+          <div class="qa-answer lang-es">Yo era la más chica de la familia — todos nacieron en Polonia, y yo nací en Argentina. A veces me sentía diferente. Estaba Salomón — brillante, con una memoria excepcional. Estaba León — callado, sabía todo, y me explicaba todo cuando era chica. Después estaba Eldar — el nervioso de la casa. Y mi hermana Sonia — estuve unida a ella toda mi vida. No tenía vida sin Sonia. No pasa un día en que no la recuerdo.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-question">
+            <span class="qa-q-icon">10</span>
+            <span class="lang-he">את מתגעגעת לארגנטינה?</span>
+            <span class="lang-es" style="display:none">¿Extrañás Argentina?</span>
+          </div>
+          <div class="qa-answer lang-he">מאז שיש לי ילדים, מאז שהיה לי משפחה וילדים — כבר לא. בהתחלה כן, אחרי 14 שנים נסעתי לארגנטינה ועדיין התגעגעתי. כי היה משפחה וכולם חיבקו אותך. אבל עכשיו כבר לא רוצה.</div>
+          <div class="qa-answer lang-es">Desde que tengo hijos, desde que tuve familia e hijos — ya no. Al principio sí, después de 14 años fui a Argentina y todavía extrañaba. Porque había familia y todos te abrazaban. Pero ahora ya no quiero.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="lang-he">❤️ נוצר באהבה לכבוד <strong>מאשי</strong> ביומולדתה ה-<strong>90</strong></p>
+    <p class="lang-es" style="display:none">❤️ Creado con amor en honor a <strong>Mashi</strong> en su <strong>90</strong>° cumpleaños</p>
+  </footer>
+
+  <script>
+    // ===== LANGUAGE TOGGLE =====
+    let currentLang = 'he';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.classList.toggle('lang-es', lang === 'es');
+
+      // עדכן כפתורים
+      document.getElementById('btn-he').classList.toggle('active', lang === 'he');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+
+      // הצג/הסתר אלמנטים לפי שפה
+      document.querySelectorAll('.lang-he').forEach(el => {
+        el.style.display = lang === 'he' ? '' : 'none';
+      });
+      document.querySelectorAll('.lang-es').forEach(el => {
+        el.style.display = lang === 'es' ? '' : 'none';
+      });
+
+      // כיוון RTL/LTR
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
+    }
+
+    // ===== NAV TABS =====
+    function setActiveTab(el) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    // Highlight tab on scroll
+    const sections = [
+      { id: 'gallery', tab: 0 },
+      { id: 'qa', tab: 1 },
+    ];
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + window.innerHeight / 2;
+      let current = 0;
+      sections.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= scrollY) current = s.tab;
+      });
+      document.querySelectorAll('.nav-tab').forEach((t, i) => {
+        t.classList.toggle('active', i === current);
+      });
+    });
+
+    // ===== LIGHTBOX =====
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Prevent lightbox close when clicking the image
+    document.getElementById('lightbox-img').addEventListener('click', e => e.stopPropagation());
+
+  </script>
+
+</body>
+</html>
